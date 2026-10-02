@@ -1,38 +1,227 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Votación - Gala Balón de Oro</title>
-<link rel="stylesheet" href="votar.css">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Votación - Gala Balón de Oro</title>
+
+    <link rel="stylesheet" href="votar.css">
 </head>
+
 <body>
-<main class="voting-page">
-<h1>VOTACIÓN</h1>
-<p class="subtitle">Arrastra a cada nominado a una de las tres posiciones.</p>
 
-<section class="positions">
-<div class="position"><div class="position-title">1ª POSICIÓN</div><div class="points">5 PUNTOS</div><div class="drop-zone" data-position="1" data-points="5"></div></div>
-<div class="position"><div class="position-title">2ª POSICIÓN</div><div class="points">3 PUNTOS</div><div class="drop-zone" data-position="2" data-points="3"></div></div>
-<div class="position"><div class="position-title">3ª POSICIÓN</div><div class="points">1 PUNTO</div><div class="drop-zone" data-position="3" data-points="1"></div></div>
-</section>
+    <main class="voting-page">
 
-<section class="players-section">
-<h2>NOMINADOS</h2>
-<div class="players" id="players">
-<div class="player" draggable="false" data-player="1"><img src="images/jugador1.jpg"><span>Nominado 1</span></div>
-<div class="player" draggable="false" data-player="2"><img src="images/jugador2.jpg"><span>Nominado 2</span></div>
-<div class="player" draggable="false" data-player="3"><img src="images/jugador3.jpg"><span>Nominado 3</span></div>
-<div class="player" draggable="false" data-player="4"><img src="images/jugador4.jpg"><span>Nominado 4</span></div>
-<div class="player" draggable="false" data-player="5"><img src="images/jugador5.jpg"><span>Nominado 5</span></div>
-<div class="player" draggable="false" data-player="6"><img src="images/jugador6.jpg"><span>Nominado 6</span></div>
-</div>
-</section>
+        <h1>VOTACIÓN</h1>
 
-<p id="error"></p>
-<button id="voteButton" disabled>VOTAR</button>
-<p id="status"></p>
-</main>
-<script src="votar.js"></script>
+        <p class="subtitle">
+            Arrastra a cada nominado a una de las tres posiciones.
+        </p>
+
+
+        <!-- =====================================
+             POSICIONES
+        ====================================== -->
+
+        <section class="positions">
+
+            <div class="position">
+
+                <div class="position-title">
+                    1ª POSICIÓN
+                </div>
+
+                <div class="points">
+                    5 PUNTOS
+                </div>
+
+                <div
+                    class="drop-zone"
+                    data-position="1"
+                    data-points="5"
+                ></div>
+
+            </div>
+
+
+            <div class="position">
+
+                <div class="position-title">
+                    2ª POSICIÓN
+                </div>
+
+                <div class="points">
+                    3 PUNTOS
+                </div>
+
+                <div
+                    class="drop-zone"
+                    data-position="2"
+                    data-points="3"
+                ></div>
+
+            </div>
+
+
+            <div class="position">
+
+                <div class="position-title">
+                    3ª POSICIÓN
+                </div>
+
+                <div class="points">
+                    1 PUNTO
+                </div>
+
+                <div
+                    class="drop-zone"
+                    data-position="3"
+                    data-points="1"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             NOMINADOS
+        ====================================== -->
+
+        <section class="players-section">
+
+            <h2>NOMINADOS</h2>
+
+            <div
+                class="players"
+                id="players"
+            >
+
+                <div
+                    class="player"
+                    data-player="1"
+                >
+                    <img
+                        src="images/jugador1.jpg"
+                        alt="Nominado 1"
+                        draggable="false"
+                    >
+                    <span>Nominado 1</span>
+                </div>
+
+
+                <div
+                    class="player"
+                    data-player="2"
+                >
+                    <img
+                        src="images/jugador2.jpg"
+                        alt="Nominado 2"
+                        draggable="false"
+                    >
+                    <span>Nominado 2</span>
+                </div>
+
+
+                <div
+                    class="player"
+                    data-player="3"
+                >
+                    <img
+                        src="images/jugador3.jpg"
+                        alt="Nominado 3"
+                        draggable="false"
+                    >
+                    <span>Nominado 3</span>
+                </div>
+
+
+                <div
+                    class="player"
+                    data-player="4"
+                >
+                    <img
+                        src="images/jugador4.jpg"
+                        alt="Nominado 4"
+                        draggable="false"
+                    >
+                    <span>Nominado 4</span>
+                </div>
+
+
+                <div
+                    class="player"
+                    data-player="5"
+                >
+                    <img
+                        src="images/jugador5.jpg"
+                        alt="Nominado 5"
+                        draggable="false"
+                    >
+                    <span>Nominado 5</span>
+                </div>
+
+
+                <div
+                    class="player"
+                    data-player="6"
+                >
+                    <img
+                        src="images/jugador6.jpg"
+                        alt="Nominado 6"
+                        draggable="false"
+                    >
+                    <span>Nominado 6</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MENSAJES
+        ====================================== -->
+
+        <p id="error"></p>
+
+        <p id="status"></p>
+
+
+        <!-- =====================================
+             BOTONES
+        ====================================== -->
+
+        <div class="voting-buttons">
+
+            <button
+                type="button"
+                id="clearButton"
+            >
+                VACIAR
+            </button>
+
+            <button
+                type="button"
+                id="voteButton"
+                disabled
+            >
+                VOTAR
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <script src="votar.js"></script>
+
 </body>
+
 </html>
