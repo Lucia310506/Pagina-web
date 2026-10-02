@@ -1,0 +1,340 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #fff;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.62),
+            rgba(0, 0, 0, 0.62)
+        ),
+        url("images/fondo_vot.png")
+        center / cover
+        fixed
+        no-repeat;
+}
+
+
+/* ==========================================
+   PÁGINA DE VOTACIÓN
+========================================== */
+
+.voting-page {
+    min-height: 100vh;
+    padding: 35px 20px 50px;
+    text-align: center;
+}
+
+
+/* ==========================================
+   TÍTULO
+========================================== */
+
+h1 {
+    margin: 0;
+
+    color: #d4af37;
+
+    font-size: clamp(32px, 5vw, 58px);
+
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    margin: 10px 0 35px;
+}
+
+
+/* ==========================================
+   POSICIONES
+========================================== */
+
+.positions {
+    width: min(100%, 1050px);
+
+    margin: auto auto 45px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* ==========================================
+   TARJETA DE POSICIÓN
+========================================== */
+
+.position {
+    min-height: 250px;
+
+    padding: 18px;
+
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+
+    background: rgba(0, 0, 0, 0.72);
+}
+
+.position-title {
+    color: #d4af37;
+
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.points {
+    margin-top: 5px;
+
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   HUECOS PARA ARRASTRAR
+========================================== */
+
+.drop-zone {
+    height: 160px;
+
+    margin-top: 15px;
+
+    border: 2px dashed rgba(212, 175, 55, 0.7);
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.drop-zone.over {
+    background: rgba(212, 175, 55, 0.15);
+}
+
+
+/* ==========================================
+   SECCIÓN DE NOMINADOS
+========================================== */
+
+.players-section {
+    width: min(100%, 1050px);
+
+    margin: auto;
+}
+
+.players-section h2 {
+    color: #d4af37;
+
+    letter-spacing: 2px;
+}
+
+
+/* ==========================================
+   LISTA DE JUGADORES
+========================================== */
+
+.players {
+    display: grid;
+
+    grid-template-columns: repeat(6, 1fr);
+
+    gap: 15px;
+}
+
+
+/* ==========================================
+   JUGADOR
+========================================== */
+
+.player {
+    cursor: grab;
+
+    padding: 8px;
+
+    border: 2px solid #d4af37;
+    border-radius: 10px;
+
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.player:hover {
+    transform: translateY(-5px);
+}
+
+.player.dragging {
+    opacity: 0.4;
+}
+
+
+/* ==========================================
+   IMAGEN DEL JUGADOR
+========================================== */
+
+.player img {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 3 / 4;
+
+    object-fit: fill;
+
+    border-radius: 6px;
+}
+
+
+/* ==========================================
+   NOMBRE DEL JUGADOR
+========================================== */
+
+.player span {
+    display: block;
+
+    margin-top: 7px;
+
+    font-weight: bold;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   JUGADOR DENTRO DEL HUECO
+========================================== */
+
+.drop-zone .player {
+    width: 120px;
+
+    padding: 5px;
+}
+
+.drop-zone .player span {
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   MENSAJES
+========================================== */
+
+#error {
+    min-height: 22px;
+
+    color: #ff6b6b;
+
+    font-weight: bold;
+}
+
+#voteButton {
+    padding: 16px 55px;
+
+    border: 2px solid #d4af37;
+    border-radius: 8px;
+
+    background: #000;
+
+    color: #d4af37;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+}
+
+#voteButton:hover {
+    background: #d4af37;
+
+    color: #000;
+}
+
+#voteButton:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+#status {
+    min-height: 25px;
+
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   TABLET / MÓVIL
+========================================== */
+
+@media (max-width: 800px) {
+
+    .positions {
+        grid-template-columns: 1fr;
+
+        max-width: 500px;
+    }
+
+    .players {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+
+/* ==========================================
+   MÓVIL PEQUEÑO
+========================================== */
+
+@media (max-width: 500px) {
+
+    .voting-page {
+        padding: 25px 12px 40px;
+    }
+
+    .players {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 10px;
+    }
+
+}.player {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.player img {
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.touch-clone {
+    position: fixed !important;
+    z-index: 99999 !important;
+    pointer-events: none !important;
+    opacity: 0.85;
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.drop-zone {
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.drop-zone.over {
+    background: rgba(212, 175, 55, 0.25);
+    border-color: #d4af37;
+    transform: scale(1.03);
+}
