@@ -99,4 +99,131 @@ body {
         min-height: 170px;
         font-size: 18px;
     }
+    /* =========================================
+   BOTONES DE NAVEGACIÓN
+========================================= */
+
+.navigation-buttons {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin-top: 40px;
+
+    padding-bottom: 40px;
+
+}
+
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.nav-button {
+
+    min-width: 160px;
+
+    padding: 16px 25px;
+
+    border:
+
+        2px
+        solid
+        #d4af37;
+
+    border-radius: 8px;
+
+    background: #000;
+
+    color: #d4af37;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+
+        background
+        0.25s
+        ease,
+
+        color
+        0.25s
+        ease,
+
+        transform
+        0.25s
+        ease;
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.nav-button:hover {
+
+    background: #d4af37;
+
+    color: #000;
+
+    transform: scale(1.05);
+
+}
+
+
+/* =========================================
+   CLICK
+========================================= */
+
+.nav-button:active {
+
+    transform: scale(0.97);
+
+}
+
+
+/* =========================================
+   MÓVIL
+========================================= */
+
+@media (max-width: 600px) {
+
+    .navigation-buttons {
+
+        gap: 12px;
+
+        margin-top: 30px;
+
+        padding-left: 15px;
+
+        padding-right: 15px;
+
+    }
+
+
+    .nav-button {
+
+        min-width: 0;
+
+        width: 50%;
+
+        padding: 14px 8px;
+
+        font-size: 13px;
+
+    }
+
+}
 }
