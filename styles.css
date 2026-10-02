@@ -3,13 +3,9 @@
 ========================================= */
 
 * {
-
     box-sizing: border-box;
-
     margin: 0;
-
     padding: 0;
-
 }
 
 
@@ -19,17 +15,12 @@
 
 html,
 body {
-
     width: 100%;
-
     min-height: 100%;
-
 }
 
 
 body {
-
-    /* Fondo general de la página */
 
     background-image:
         url("images/fondo.jpg");
@@ -42,20 +33,16 @@ body {
 
     background-attachment: fixed;
 
-
     font-family:
         Arial,
         Helvetica,
         sans-serif;
 
-
     display: flex;
 
     justify-content: center;
 
-
     overflow-x: hidden;
-
 }
 
 
@@ -70,7 +57,6 @@ body {
     min-height: 100vh;
 
     background: transparent;
-
 }
 
 
@@ -93,7 +79,6 @@ body {
     margin: 0;
 
     padding: 0;
-
 }
 
 
@@ -108,7 +93,6 @@ body {
     object-fit: cover;
 
     object-position: center;
-
 }
 
 
@@ -124,18 +108,11 @@ body {
 
     height: 500px;
 
-    /*
-        IMPORTANTE:
-        No hay separación con la imagen
-        superior.
-    */
-
     margin: 0 auto;
 
     padding: 0;
 
     overflow: hidden;
-
 }
 
 
@@ -162,7 +139,6 @@ body {
     object-position: center;
 
     z-index: 0;
-
 }
 
 
@@ -191,7 +167,6 @@ body {
         );
 
     z-index: 1;
-
 }
 
 
@@ -206,6 +181,10 @@ body {
     left: 50%;
 
     top: 50%;
+
+    /*
+        Tamaño del círculo de movimiento
+    */
 
     width: 300px;
 
@@ -224,7 +203,6 @@ body {
         infinite;
 
     z-index: 5;
-
 }
 
 
@@ -233,65 +211,47 @@ body {
 ========================================= */
 
 .orbit-1 {
-
-    transform:
-        rotate(0deg);
-
+    transform: rotate(0deg);
 }
 
 
 .orbit-2 {
 
-    transform:
-        rotate(60deg);
+    transform: rotate(60deg);
 
-    animation-delay:
-        -2s;
-
+    animation-delay: -2s;
 }
 
 
 .orbit-3 {
 
-    transform:
-        rotate(120deg);
+    transform: rotate(120deg);
 
-    animation-delay:
-        -4s;
-
+    animation-delay: -4s;
 }
 
 
 .orbit-4 {
 
-    transform:
-        rotate(180deg);
+    transform: rotate(180deg);
 
-    animation-delay:
-        -6s;
-
+    animation-delay: -6s;
 }
 
 
 .orbit-5 {
 
-    transform:
-        rotate(240deg);
+    transform: rotate(240deg);
 
-    animation-delay:
-        -8s;
-
+    animation-delay: -8s;
 }
 
 
 .orbit-6 {
 
-    transform:
-        rotate(300deg);
+    transform: rotate(300deg);
 
-    animation-delay:
-        -10s;
-
+    animation-delay: -10s;
 }
 
 
@@ -304,44 +264,42 @@ body {
     position: absolute;
 
     /*
-        FOTOS MÁS PEQUEÑAS
+        AHORA SON RECTANGULARES
+
+        Antes:
+        90 x 90
+
+        Ahora:
+        90 x 120
     */
 
     width: 90px;
 
-    height: 90px;
+    height: 120px;
 
     left: 50%;
 
-
     /*
-        La mitad del tamaño.
-
-        La parte inferior de la foto
-        queda orientada hacia el centro.
+        La mitad de la altura.
+        Esto mantiene el borde inferior
+        apuntando hacia el centro.
     */
 
-    top: -45px;
-
+    top: -60px;
 
     transform:
         translateX(-50%);
 
-
     overflow: hidden;
-
 
     border-radius: 8px;
 
-
     background: #222;
-
 
     border:
         3px
         solid
         #d4af37;
-
 
     box-shadow:
 
@@ -354,7 +312,6 @@ body {
             0,
             0.65
         );
-
 }
 
 
@@ -370,13 +327,25 @@ body {
 
     display: block;
 
-    object-fit: cover;
+    /*
+        IMPORTANTE:
 
+        "cover" recortaba las imágenes.
+
+        "fill" hace que entre TODA la imagen
+        dentro del rectángulo.
+
+        Como todas tus imágenes tienen el
+        mismo tamaño, funcionará igual para
+        todas.
+    */
+
+    object-fit: fill;
 }
 
 
 /* =========================================
-   ANIMACIÓN DEL CÍRCULO
+   ANIMACIÓN
 ========================================= */
 
 @keyframes rotateCircle {
@@ -385,16 +354,13 @@ body {
 
         transform:
             rotate(0deg);
-
     }
 
     to {
 
         transform:
             rotate(360deg);
-
     }
-
 }
 
 
@@ -410,31 +376,24 @@ body {
 
     top: 50%;
 
-
     transform:
-
         translate(
             -50%,
             -50%
         );
 
-
     width: 115px;
 
     height: 115px;
 
-
     border-radius: 50%;
-
 
     border:
         4px
         solid
         #d4af37;
 
-
     background:
-
         rgba(
             0,
             0,
@@ -442,24 +401,17 @@ body {
             0.88
         );
 
-
     color: white;
-
 
     font-size: 17px;
 
-
     font-weight: bold;
-
 
     letter-spacing: 2px;
 
-
     cursor: pointer;
 
-
     z-index: 20;
-
 
     box-shadow:
 
@@ -472,7 +424,6 @@ body {
             55,
             0.75
         );
-
 
     transition:
 
@@ -487,7 +438,6 @@ body {
         color
         0.3s
         ease;
-
 }
 
 
@@ -506,14 +456,11 @@ body {
 
         scale(1.1);
 
-
     background:
         #d4af37;
 
-
     color:
         #000;
-
 }
 
 
@@ -531,7 +478,6 @@ body {
         )
 
         scale(0.95);
-
 }
 
 
@@ -551,7 +497,6 @@ body {
         height: 34vh;
 
         min-height: 220px;
-
     }
 
 
@@ -564,7 +509,6 @@ body {
         height: 430px;
 
         margin: 0;
-
     }
 
 
@@ -581,22 +525,20 @@ body {
         margin-left: -125px;
 
         margin-top: -125px;
-
     }
 
 
     /* =====================================
-       FOTOS MÁS PEQUEÑAS EN MÓVIL
+       FOTOS RECTANGULARES EN MÓVIL
     ====================================== */
 
     .player-photo {
 
         width: 70px;
 
-        height: 70px;
+        height: 95px;
 
-        top: -35px;
-
+        top: -47.5px;
     }
 
 
@@ -611,9 +553,7 @@ body {
         height: 95px;
 
         font-size: 14px;
-
     }
-
 }
 
 
@@ -626,7 +566,5 @@ body {
     .orbit {
 
         animation: none;
-
     }
-
 }
