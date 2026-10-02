@@ -1,0 +1,612 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+/* =========================================
+   HTML / BODY
+========================================= */
+
+html,
+body {
+
+    width: 100%;
+
+    min-height: 100%;
+
+}
+
+
+body {
+
+    /*
+        FONDO GENERAL DE LA PÁGINA
+
+        Si quieres poner otro fondo:
+
+        images/fondo.jpg
+    */
+
+    background-image: url("images/fondo.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    background-attachment: fixed;
+
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+
+    display: flex;
+
+    justify-content: center;
+
+
+    overflow-x: hidden;
+
+}
+
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.gala-card {
+
+    width: min(100vw, 700px);
+
+    min-height: 100vh;
+
+    background: transparent;
+
+}
+
+
+/* =========================================
+   IMAGEN SUPERIOR
+========================================= */
+
+.hero-image {
+
+    width: 100%;
+
+    height: 42vh;
+
+    min-height: 250px;
+
+    max-height: 430px;
+
+    overflow: hidden;
+
+}
+
+
+.hero-photo {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center;
+
+}
+
+
+/* =========================================
+   SECCIÓN DE LAS FOTOS
+========================================= */
+
+.photo-stage {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 500px;
+
+    margin: 40px auto 0;
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================
+   FOTO GRANDE DE FONDO
+========================================= */
+
+.photos-background {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    z-index: 0;
+
+}
+
+
+/* =========================================
+   OSCURECER FONDO
+========================================= */
+
+.photos-overlay {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+
+    /*
+        Cambia 0.25 por:
+
+        0.10 = poco oscuro
+        0.25 = normal
+        0.40 = bastante oscuro
+        0.60 = muy oscuro
+    */
+
+    background: rgba(0, 0, 0, 0.25);
+
+
+    z-index: 1;
+
+}
+
+
+/* =========================================
+   CÍRCULO DE LAS FOTOS
+========================================= */
+
+.orbit {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+
+    width: 280px;
+
+    height: 280px;
+
+
+    margin-left: -140px;
+
+    margin-top: -140px;
+
+
+    transform-origin: center;
+
+
+    animation:
+
+        rotateCircle
+        12s
+        linear
+        infinite;
+
+
+    z-index: 5;
+
+}
+
+
+/* =========================================
+   POSICIONES DE LAS FOTOS
+========================================= */
+
+.orbit-1 {
+
+    transform: rotate(0deg);
+
+}
+
+
+.orbit-2 {
+
+    transform: rotate(60deg);
+
+    animation-delay: -2s;
+
+}
+
+
+.orbit-3 {
+
+    transform: rotate(120deg);
+
+    animation-delay: -4s;
+
+}
+
+
+.orbit-4 {
+
+    transform: rotate(180deg);
+
+    animation-delay: -6s;
+
+}
+
+
+.orbit-5 {
+
+    transform: rotate(240deg);
+
+    animation-delay: -8s;
+
+}
+
+
+.orbit-6 {
+
+    transform: rotate(300deg);
+
+    animation-delay: -10s;
+
+}
+
+
+/* =========================================
+   FOTOS DE LOS JUGADORES
+========================================= */
+
+.player-photo {
+
+    position: absolute;
+
+
+    width: 80px;
+
+    height: 80px;
+
+
+    left: 50%;
+
+
+    /*
+        La parte inferior de la foto queda
+        orientada hacia el centro.
+    */
+
+    top: -40px;
+
+
+    transform: translateX(-50%);
+
+
+    overflow: hidden;
+
+
+    border-radius: 12px;
+
+
+    background: #222;
+
+
+    border:
+
+        3px
+        solid
+        #d4af37;
+
+
+    box-shadow:
+
+        0
+        5px
+        20px
+        rgba(0, 0, 0, 0.65);
+
+}
+
+
+/* =========================================
+   IMÁGENES DE LOS JUGADORES
+========================================= */
+
+.player-photo img {
+
+    width: 100%;
+
+    height: 100%;
+
+
+    display: block;
+
+
+    object-fit: cover;
+
+
+}
+
+
+/* =========================================
+   ANIMACIÓN
+========================================= */
+
+@keyframes rotateCircle {
+
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+
+}
+
+
+/* =========================================
+   BOTÓN CENTRAL
+========================================= */
+
+.enter-button {
+
+    position: absolute;
+
+
+    left: 50%;
+
+    top: 50%;
+
+
+    transform:
+
+        translate(
+            -50%,
+            -50%
+        );
+
+
+    width: 115px;
+
+    height: 115px;
+
+
+    border-radius: 50%;
+
+
+    border:
+
+        4px
+        solid
+        #d4af37;
+
+
+    background:
+
+        rgba(
+            0,
+            0,
+            0,
+            0.88
+        );
+
+
+    color: white;
+
+
+    font-size: 17px;
+
+
+    font-weight: bold;
+
+
+    letter-spacing: 2px;
+
+
+    cursor: pointer;
+
+
+    z-index: 20;
+
+
+    box-shadow:
+
+        0
+        0
+        20px
+        rgba(
+            212,
+            175,
+            55,
+            0.75
+        );
+
+
+    transition:
+
+        transform
+        0.3s
+        ease,
+
+        background
+        0.3s
+        ease,
+
+        color
+        0.3s
+        ease;
+
+}
+
+
+/* =========================================
+   BOTÓN - HOVER
+========================================= */
+
+.enter-button:hover {
+
+    transform:
+
+        translate(
+            -50%,
+            -50%
+        )
+
+        scale(1.1);
+
+
+    background: #d4af37;
+
+
+    color: #000;
+
+
+}
+
+
+/* =========================================
+   BOTÓN - CLICK
+========================================= */
+
+.enter-button:active {
+
+    transform:
+
+        translate(
+            -50%,
+            -50%
+        )
+
+        scale(0.95);
+
+}
+
+
+/* =========================================
+   MÓVIL
+========================================= */
+
+@media (max-width: 500px) {
+
+
+    /* FOTO SUPERIOR */
+
+    .hero-image {
+
+        height: 34vh;
+
+        min-height: 220px;
+
+    }
+
+
+
+    /* ZONA DE FOTOS */
+
+    .photo-stage {
+
+        height: 430px;
+
+    }
+
+
+
+    /* CÍRCULO */
+
+    .orbit {
+
+        width: 240px;
+
+        height: 240px;
+
+
+        margin-left: -120px;
+
+        margin-top: -120px;
+
+    }
+
+
+
+    /* FOTOS */
+
+    .player-photo {
+
+        width: 65px;
+
+        height: 65px;
+
+        top: -32.5px;
+
+    }
+
+
+
+    /* BOTÓN */
+
+    .enter-button {
+
+        width: 95px;
+
+        height: 95px;
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCIR ANIMACIÓN
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .orbit {
+
+        animation: none;
+
+    }
+
+}
