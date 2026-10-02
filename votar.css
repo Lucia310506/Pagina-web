@@ -15,7 +15,6 @@ body {
 
 body {
     font-family: Arial, sans-serif;
-
     color: #ffffff;
 
     background:
@@ -156,7 +155,6 @@ h1 {
         transform 0.2s ease,
         border-color 0.2s ease;
 }
-
 
 .drop-zone.over {
     background:
@@ -362,7 +360,6 @@ h1 {
     gap: 25px;
 }
 
-
 .voting-buttons button {
     min-width: 170px;
 
@@ -392,7 +389,6 @@ h1 {
         transform 0.25s ease;
 }
 
-
 .voting-buttons button:hover {
     background: #d4af37;
 
@@ -401,11 +397,9 @@ h1 {
     transform: scale(1.05);
 }
 
-
 .voting-buttons button:active {
     transform: scale(0.97);
 }
-
 
 #voteButton:disabled {
     opacity: 0.5;
@@ -428,7 +422,6 @@ h1 {
 
         gap: 10px;
     }
-
 }
 
 
@@ -443,6 +436,10 @@ h1 {
             15px 6px 30px;
     }
 
+
+    /* --------------------------------------
+       TÍTULO
+    -------------------------------------- */
 
     h1 {
         font-size: 32px;
@@ -464,7 +461,6 @@ h1 {
     ====================================== */
 
     .positions {
-
         width: 100%;
 
         grid-template-columns:
@@ -472,13 +468,12 @@ h1 {
 
         gap: 5px;
 
-        margin-bottom: 25px;
+        margin-bottom: 20px;
     }
 
 
     .position {
-
-        min-height: 165px;
+        min-height: 155px;
 
         padding:
             7px 3px;
@@ -488,7 +483,6 @@ h1 {
 
 
     .position-title {
-
         font-size: 11px;
 
         line-height: 1.2;
@@ -498,7 +492,6 @@ h1 {
 
 
     .points {
-
         margin-top: 2px;
 
         font-size: 9px;
@@ -510,8 +503,7 @@ h1 {
     ====================================== */
 
     .drop-zone {
-
-        height: 110px;
+        height: 100px;
 
         margin-top: 6px;
 
@@ -520,8 +512,7 @@ h1 {
 
 
     .drop-zone .player {
-
-        width: 70px;
+        width: 62px;
 
         max-width: 90%;
 
@@ -530,7 +521,6 @@ h1 {
 
 
     .drop-zone .player span {
-
         margin-top: 2px;
 
         font-size: 7px;
@@ -542,64 +532,58 @@ h1 {
     ====================================== */
 
     .players-section h2 {
-
-        margin-bottom: 10px;
+        margin-bottom: 7px;
 
         font-size: 18px;
     }
 
 
     /*
-     * 2 COLUMNAS
-     */
+       2 COLUMNAS
+    */
 
     .players {
-
         grid-template-columns:
             repeat(2, 1fr);
 
-        gap: 7px;
+        gap: 5px;
 
         /*
-         * Limita el ancho para que las
-         * tarjetas no sean demasiado grandes.
-         */
+           Reducimos el ancho total para
+           que las tarjetas sean pequeñas.
+        */
 
-        width: 85%;
+        width: 78%;
 
         margin: 0 auto;
     }
 
 
     /*
-     * TARJETAS MÁS PEQUEÑAS
-     */
+       TARJETAS PEQUEÑAS
+    */
 
     .player {
-
         width: 100%;
 
-        max-width: 125px;
+        max-width: 100px;
 
         margin: 0 auto;
 
-        padding: 4px;
+        padding: 3px;
 
         border-width: 1.5px;
 
-        border-radius: 7px;
+        border-radius: 6px;
     }
 
 
     .player:hover {
-
         transform: none;
-
     }
 
 
     .player img {
-
         aspect-ratio: 3 / 4;
 
         border-radius: 4px;
@@ -607,24 +591,21 @@ h1 {
 
 
     .player span {
+        margin-top: 2px;
 
-        margin-top: 3px;
-
-        font-size: 9px;
+        font-size: 8px;
 
         line-height: 1.1;
     }
 
 
     /* ======================================
-       CLON
+       CLON DURANTE ARRASTRE
     ====================================== */
 
     .drag-clone {
-
         transform:
             scale(0.95);
-
     }
 
 
@@ -633,27 +614,24 @@ h1 {
     ====================================== */
 
     .voting-buttons {
-
         gap: 8px;
 
-        margin-top: 15px;
+        margin-top: 12px;
     }
 
 
     .voting-buttons button {
-
         min-width: 0;
 
         width: 42%;
 
         padding:
-            12px 5px;
+            11px 5px;
 
         font-size: 12px;
 
         letter-spacing: 1px;
     }
-
 }
 
 
@@ -664,62 +642,81 @@ h1 {
 @media (max-width: 360px) {
 
     .voting-page {
-
         padding:
-            12px 5px 25px;
+            10px 5px 20px;
     }
 
+
+    /* --------------------------------------
+       POSICIONES
+    -------------------------------------- */
 
     .position {
+        min-height: 145px;
 
-        min-height: 150px;
-
+        padding:
+            6px 2px;
     }
 
 
-    .drop-zone {
-
-        height: 100px;
-
+    .position-title {
+        font-size: 10px;
     }
 
 
-    .players {
-
-        width: 82%;
-
-        gap: 6px;
-    }
-
-
-    .player {
-
-        max-width: 110px;
-
-        padding: 3px;
-    }
-
-
-    .player span {
-
+    .points {
         font-size: 8px;
     }
 
 
-    .drop-zone .player {
+    .drop-zone {
+        height: 92px;
+    }
 
-        width: 62px;
+
+    .drop-zone .player {
+        width: 58px;
+    }
+
+
+    /* --------------------------------------
+       NOMINADOS
+    -------------------------------------- */
+
+    .players {
+        width: 74%;
+
+        gap: 4px;
+    }
+
+
+    .player {
+        max-width: 90px;
+
+        padding: 2px;
+    }
+
+
+    .player span {
+        font-size: 7px;
+    }
+
+
+    /* --------------------------------------
+       BOTONES
+    -------------------------------------- */
+
+    .voting-buttons {
+        margin-top: 10px;
     }
 
 
     .voting-buttons button {
-
         width: 40%;
 
         padding:
-            11px 4px;
+            10px 4px;
 
         font-size: 11px;
     }
-
 }
