@@ -1,9 +1,34 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const enterButton = document.getElementById("enterButton");
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
 
-    enterButton.addEventListener("click", () => {
-        // En el siguiente paso crearemos la segunda página.
-        // De momento dejamos preparada la navegación.
-        window.location.href = "pagina2.html";
-    });
-});
+
+        /* =====================================
+           BOTÓN ENTRAR
+        ====================================== */
+
+        const enterButton =
+            document.getElementById(
+                "enterButton"
+            );
+
+
+        enterButton.addEventListener(
+            "click",
+            function () {
+
+
+                /*
+                    Página que abriremos después.
+                */
+
+                window.location.href =
+                    "pagina2.html";
+
+
+            }
+        );
+
+
+    }
+);

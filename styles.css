@@ -29,15 +29,10 @@ body {
 
 body {
 
-    /*
-        FONDO GENERAL DE LA PÁGINA
+    /* Fondo general de la página */
 
-        Si quieres poner otro fondo:
-
-        images/fondo.jpg
-    */
-
-    background-image: url("images/fondo.jpg");
+    background-image:
+        url("images/fondo.jpg");
 
     background-size: cover;
 
@@ -95,6 +90,10 @@ body {
 
     overflow: hidden;
 
+    margin: 0;
+
+    padding: 0;
+
 }
 
 
@@ -125,7 +124,15 @@ body {
 
     height: 500px;
 
-    margin: 40px auto 0;
+    /*
+        IMPORTANTE:
+        No hay separación con la imagen
+        superior.
+    */
+
+    margin: 0 auto;
+
+    padding: 0;
 
     overflow: hidden;
 
@@ -133,7 +140,7 @@ body {
 
 
 /* =========================================
-   FOTO GRANDE DE FONDO
+   IMAGEN GRANDE DE FONDO
 ========================================= */
 
 .photos-background {
@@ -148,6 +155,8 @@ body {
 
     height: 100%;
 
+    display: block;
+
     object-fit: cover;
 
     object-position: center;
@@ -158,7 +167,7 @@ body {
 
 
 /* =========================================
-   OSCURECER FONDO
+   OSCURECER EL FONDO
 ========================================= */
 
 .photos-overlay {
@@ -173,18 +182,13 @@ body {
 
     height: 100%;
 
-
-    /*
-        Cambia 0.25 por:
-
-        0.10 = poco oscuro
-        0.25 = normal
-        0.40 = bastante oscuro
-        0.60 = muy oscuro
-    */
-
-    background: rgba(0, 0, 0, 0.25);
-
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            0.25
+        );
 
     z-index: 1;
 
@@ -203,27 +207,21 @@ body {
 
     top: 50%;
 
+    width: 300px;
 
-    width: 280px;
+    height: 300px;
 
-    height: 280px;
+    margin-left: -150px;
 
-
-    margin-left: -140px;
-
-    margin-top: -140px;
-
+    margin-top: -150px;
 
     transform-origin: center;
 
-
     animation:
-
         rotateCircle
         12s
         linear
         infinite;
-
 
     z-index: 5;
 
@@ -236,52 +234,63 @@ body {
 
 .orbit-1 {
 
-    transform: rotate(0deg);
+    transform:
+        rotate(0deg);
 
 }
 
 
 .orbit-2 {
 
-    transform: rotate(60deg);
+    transform:
+        rotate(60deg);
 
-    animation-delay: -2s;
+    animation-delay:
+        -2s;
 
 }
 
 
 .orbit-3 {
 
-    transform: rotate(120deg);
+    transform:
+        rotate(120deg);
 
-    animation-delay: -4s;
+    animation-delay:
+        -4s;
 
 }
 
 
 .orbit-4 {
 
-    transform: rotate(180deg);
+    transform:
+        rotate(180deg);
 
-    animation-delay: -6s;
+    animation-delay:
+        -6s;
 
 }
 
 
 .orbit-5 {
 
-    transform: rotate(240deg);
+    transform:
+        rotate(240deg);
 
-    animation-delay: -8s;
+    animation-delay:
+        -8s;
 
 }
 
 
 .orbit-6 {
 
-    transform: rotate(300deg);
+    transform:
+        rotate(300deg);
 
-    animation-delay: -10s;
+    animation-delay:
+        -10s;
 
 }
 
@@ -294,37 +303,41 @@ body {
 
     position: absolute;
 
+    /*
+        FOTOS MÁS PEQUEÑAS
+    */
 
-    width: 80px;
+    width: 90px;
 
-    height: 80px;
-
+    height: 90px;
 
     left: 50%;
 
 
     /*
-        La parte inferior de la foto queda
-        orientada hacia el centro.
+        La mitad del tamaño.
+
+        La parte inferior de la foto
+        queda orientada hacia el centro.
     */
 
-    top: -40px;
+    top: -45px;
 
 
-    transform: translateX(-50%);
+    transform:
+        translateX(-50%);
 
 
     overflow: hidden;
 
 
-    border-radius: 12px;
+    border-radius: 8px;
 
 
     background: #222;
 
 
     border:
-
         3px
         solid
         #d4af37;
@@ -335,7 +348,12 @@ body {
         0
         5px
         20px
-        rgba(0, 0, 0, 0.65);
+        rgba(
+            0,
+            0,
+            0,
+            0.65
+        );
 
 }
 
@@ -350,36 +368,32 @@ body {
 
     height: 100%;
 
-
     display: block;
 
-
     object-fit: cover;
-
 
 }
 
 
 /* =========================================
-   ANIMACIÓN
+   ANIMACIÓN DEL CÍRCULO
 ========================================= */
 
 @keyframes rotateCircle {
 
-
     from {
 
-        transform: rotate(0deg);
+        transform:
+            rotate(0deg);
 
     }
-
 
     to {
 
-        transform: rotate(360deg);
+        transform:
+            rotate(360deg);
 
     }
-
 
 }
 
@@ -391,7 +405,6 @@ body {
 .enter-button {
 
     position: absolute;
-
 
     left: 50%;
 
@@ -415,7 +428,6 @@ body {
 
 
     border:
-
         4px
         solid
         #d4af37;
@@ -480,7 +492,7 @@ body {
 
 
 /* =========================================
-   BOTÓN - HOVER
+   HOVER DEL BOTÓN
 ========================================= */
 
 .enter-button:hover {
@@ -495,17 +507,18 @@ body {
         scale(1.1);
 
 
-    background: #d4af37;
+    background:
+        #d4af37;
 
 
-    color: #000;
-
+    color:
+        #000;
 
 }
 
 
 /* =========================================
-   BOTÓN - CLICK
+   CLICK DEL BOTÓN
 ========================================= */
 
 .enter-button:active {
@@ -529,7 +542,9 @@ body {
 @media (max-width: 500px) {
 
 
-    /* FOTO SUPERIOR */
+    /* =====================================
+       IMAGEN SUPERIOR
+    ====================================== */
 
     .hero-image {
 
@@ -540,49 +555,54 @@ body {
     }
 
 
-
-    /* ZONA DE FOTOS */
+    /* =====================================
+       SECCIÓN DE FOTOS
+    ====================================== */
 
     .photo-stage {
 
         height: 430px;
 
+        margin: 0;
+
     }
 
 
-
-    /* CÍRCULO */
+    /* =====================================
+       CÍRCULO
+    ====================================== */
 
     .orbit {
 
-        width: 240px;
+        width: 250px;
 
-        height: 240px;
+        height: 250px;
 
+        margin-left: -125px;
 
-        margin-left: -120px;
-
-        margin-top: -120px;
+        margin-top: -125px;
 
     }
 
 
-
-    /* FOTOS */
+    /* =====================================
+       FOTOS MÁS PEQUEÑAS EN MÓVIL
+    ====================================== */
 
     .player-photo {
 
-        width: 65px;
+        width: 70px;
 
-        height: 65px;
+        height: 70px;
 
-        top: -32.5px;
+        top: -35px;
 
     }
 
 
-
-    /* BOTÓN */
+    /* =====================================
+       BOTÓN
+    ====================================== */
 
     .enter-button {
 
