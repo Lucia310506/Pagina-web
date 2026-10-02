@@ -43,12 +43,11 @@ players.forEach(player => {
 
 function startDrag(event) {
 
-    /*
-     * Si ya se ha votado no permitimos mover jugadores.
-     */
-
-    if (voteButton.disabled === false &&
-        status.textContent.includes("registrado")) {
+    if (
+        status.textContent.includes(
+            "registrado correctamente"
+        )
+    ) {
         return;
     }
 
@@ -56,7 +55,9 @@ function startDrag(event) {
     event.preventDefault();
 
 
-    draggedPlayer = event.currentTarget;
+    draggedPlayer =
+        event.currentTarget;
+
 
     currentPointerId =
         event.pointerId;
@@ -66,11 +67,6 @@ function startDrag(event) {
         "dragging"
     );
 
-
-    /*
-     * Creamos una copia visual
-     * que seguirá al dedo / ratón.
-     */
 
     dragClone =
         draggedPlayer.cloneNode(true);
@@ -84,6 +80,7 @@ function startDrag(event) {
     dragClone.style.width =
         draggedPlayer.offsetWidth + "px";
 
+
     dragClone.style.height =
         draggedPlayer.offsetHeight + "px";
 
@@ -96,9 +93,15 @@ function startDrag(event) {
     moveClone(event);
 
 
-    draggedPlayer.setPointerCapture(
-        event.pointerId
-    );
+    try {
+
+        draggedPlayer.setPointerCapture(
+            event.pointerId
+        );
+
+    } catch (e) {
+        // Algunos dispositivos pueden no soportarlo.
+    }
 
 
     draggedPlayer.addEventListener(
@@ -106,15 +109,18 @@ function startDrag(event) {
         moveDrag
     );
 
+
     draggedPlayer.addEventListener(
         "pointerup",
         endDrag
     );
 
+
     draggedPlayer.addEventListener(
         "pointercancel",
         cancelDrag
     );
+
 }
 
 
@@ -140,11 +146,6 @@ function moveDrag(event) {
     clearHighlights();
 
 
-    /*
-     * Comprobar si estamos encima
-     * de alguna posición.
-     */
-
     dropZones.forEach(zone => {
 
         const rect =
@@ -158,10 +159,6 @@ function moveDrag(event) {
             event.clientY <= rect.bottom;
 
 
-        /*
-         * Si está ocupado no se marca.
-         */
-
         if (
             inside &&
             !zone.querySelector(".player")
@@ -174,6 +171,7 @@ function moveDrag(event) {
         }
 
     });
+
 }
 
 
@@ -200,11 +198,12 @@ function moveClone(event) {
             event.clientY -
             dragClone.offsetHeight / 2
         ) + "px";
+
 }
 
 
 /* ==========================================
-   TERMINAR ARRASTRE
+   SOLTAR
 ========================================== */
 
 function endDrag(event) {
@@ -222,11 +221,6 @@ function endDrag(event) {
 
     let targetZone = null;
 
-
-    /*
-     * Buscar la posición donde
-     * hemos soltado el jugador.
-     */
 
     dropZones.forEach(zone => {
 
@@ -254,8 +248,8 @@ function endDrag(event) {
 
 
     /*
-     * Si hemos soltado sobre una posición,
-     * colocamos el jugador.
+     * Si hemos soltado sobre una
+     * posición libre, colocamos el jugador.
      */
 
     if (targetZone) {
@@ -267,18 +261,13 @@ function endDrag(event) {
     }
 
 
-    /*
-     * Si no hemos soltado en ningún sitio,
-     * el jugador vuelve a donde estaba.
-     */
-
-
     finishDrag(event);
+
 }
 
 
 /* ==========================================
-   CANCELAR ARRASTRE
+   CANCELAR
 ========================================== */
 
 function cancelDrag(event) {
@@ -289,7 +278,7 @@ function cancelDrag(event) {
 
 
 /* ==========================================
-   FINALIZAR
+   FINALIZAR ARRASTRE
 ========================================== */
 
 function finishDrag(event) {
@@ -301,9 +290,15 @@ function finishDrag(event) {
         );
 
 
-        draggedPlayer.releasePointerCapture?.(
-            event.pointerId
-        );
+        try {
+
+            draggedPlayer.releasePointerCapture(
+                event.pointerId
+            );
+
+        } catch (e) {
+            // No pasa nada si no existe captura.
+        }
 
 
         draggedPlayer.removeEventListener(
@@ -311,15 +306,18 @@ function finishDrag(event) {
             moveDrag
         );
 
+
         draggedPlayer.removeEventListener(
             "pointerup",
             endDrag
         );
 
+
         draggedPlayer.removeEventListener(
             "pointercancel",
             cancelDrag
         );
+
     }
 
 
@@ -328,6 +326,7 @@ function finishDrag(event) {
         dragClone.remove();
 
         dragClone = null;
+
     }
 
 
@@ -339,11 +338,13 @@ function finishDrag(event) {
     clearHighlights();
 
     updateState();
+
 }
 
 
 /* ==========================================
-   QUITAR JUGADOR DE UNA POSICIÓN
+   TOCAR JUGADOR COLOCADO
+   PARA QUITARLO
 ========================================== */
 
 dropZones.forEach(zone => {
@@ -363,11 +364,6 @@ dropZones.forEach(zone => {
             }
 
 
-            /*
-             * Lo devolvemos a la lista
-             * de nominados.
-             */
-
             playersContainer.appendChild(
                 player
             );
@@ -382,7 +378,7 @@ dropZones.forEach(zone => {
 
 
 /* ==========================================
-   VACIAR LAS TRES POSICIONES
+   BOTÓN VACIAR
 ========================================== */
 
 clearButton.addEventListener(
@@ -482,6 +478,7 @@ function getVoteData() {
 
 
     return votes;
+
 }
 
 
@@ -502,11 +499,6 @@ function updateState() {
         getVoteData();
 
 
-    /*
-     * VOTAR solamente se activa
-     * cuando hay 3 jugadores.
-     */
-
     voteButton.disabled =
         votes.length !== 3;
 
@@ -525,23 +517,15 @@ voteButton.addEventListener(
             getVoteData();
 
 
-        /*
-         * Comprobar que hay 3.
-         */
-
         if (votes.length !== 3) {
 
             error.textContent =
                 "Debes seleccionar los 3 puestos antes de votar.";
 
             return;
+
         }
 
-
-        /*
-         * Comprobar que no hay
-         * jugadores repetidos.
-         */
 
         const playerIds =
             votes.map(
@@ -557,6 +541,7 @@ voteButton.addEventListener(
                 "No puedes repetir jugador.";
 
             return;
+
         }
 
 
@@ -609,10 +594,6 @@ voteButton.addEventListener(
             }
 
 
-            /*
-             * VOTO CORRECTO
-             */
-
             status.textContent =
                 "¡Voto registrado correctamente!";
 
@@ -622,8 +603,7 @@ voteButton.addEventListener(
 
 
             /*
-             * Bloqueamos las posiciones
-             * para que no se pueda modificar
+             * Bloquear las posiciones
              * después de votar.
              */
 
@@ -647,6 +627,7 @@ voteButton.addEventListener(
 
             voteButton.disabled =
                 false;
+
 
             clearButton.disabled =
                 false;

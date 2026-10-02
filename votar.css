@@ -66,7 +66,7 @@ h1 {
 
 
 /* ==========================================
-   TRES POSICIONES
+   POSICIONES
 ========================================== */
 
 .positions {
@@ -84,7 +84,7 @@ h1 {
 
 
 /* ==========================================
-   TARJETA DE POSICIÓN
+   TARJETA POSICIÓN
 ========================================== */
 
 .position {
@@ -100,7 +100,8 @@ h1 {
         rgba(0, 0, 0, 0.75);
 
     box-shadow:
-        0 0 20px rgba(212, 175, 55, 0.18);
+        0 0 20px
+        rgba(212, 175, 55, 0.18);
 }
 
 
@@ -128,7 +129,7 @@ h1 {
 
 
 /* ==========================================
-   HUECO DE PUNTUACIÓN
+   HUECO
 ========================================== */
 
 .drop-zone {
@@ -157,8 +158,6 @@ h1 {
 }
 
 
-/* Cuando estás arrastrando encima */
-
 .drop-zone.over {
     background:
         rgba(212, 175, 55, 0.20);
@@ -180,7 +179,7 @@ h1 {
 }
 
 .players-section h2 {
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 
     color: #d4af37;
 
@@ -191,7 +190,7 @@ h1 {
 
 
 /* ==========================================
-   GRID DE JUGADORES
+   GRID NOMINADOS
 ========================================== */
 
 .players {
@@ -205,19 +204,19 @@ h1 {
 
 
 /* ==========================================
-   TARJETA DEL NOMINADO
+   JUGADOR
 ========================================== */
 
 .player {
     position: relative;
 
-    padding: 8px;
+    padding: 6px;
 
     border:
         2px solid
         #d4af37;
 
-    border-radius: 10px;
+    border-radius: 8px;
 
     background:
         rgba(0, 0, 0, 0.78);
@@ -236,7 +235,7 @@ h1 {
 }
 
 .player:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
 }
 
 .player:active {
@@ -261,7 +260,7 @@ h1 {
 
     object-fit: fill;
 
-    border-radius: 6px;
+    border-radius: 5px;
 
     pointer-events: none;
 
@@ -276,16 +275,16 @@ h1 {
 .player span {
     display: block;
 
-    margin-top: 7px;
+    margin-top: 5px;
 
-    font-size: 13px;
+    font-size: 12px;
 
     font-weight: bold;
 }
 
 
 /* ==========================================
-   NOMINADO DENTRO DE UNA POSICIÓN
+   JUGADOR DENTRO DE POSICIÓN
 ========================================== */
 
 .drop-zone .player {
@@ -302,7 +301,7 @@ h1 {
 
 
 /* ==========================================
-   CLON QUE SE MUEVE CON EL DEDO
+   CLON DURANTE ARRASTRE
 ========================================== */
 
 .drag-clone {
@@ -314,8 +313,7 @@ h1 {
 
     opacity: 0.85;
 
-    transform:
-        scale(1.05);
+    transform: scale(1.05);
 
     box-shadow:
         0 10px 30px
@@ -409,8 +407,6 @@ h1 {
 }
 
 
-/* BOTÓN VOTAR DESACTIVADO */
-
 #voteButton:disabled {
     opacity: 0.5;
 
@@ -429,6 +425,8 @@ h1 {
     .players {
         grid-template-columns:
             repeat(3, 1fr);
+
+        gap: 10px;
     }
 
 }
@@ -442,91 +440,286 @@ h1 {
 
     .voting-page {
         padding:
-            25px 12px 40px;
+            15px 6px 30px;
+    }
+
+
+    h1 {
+        font-size: 32px;
+
+        letter-spacing: 3px;
     }
 
 
     .subtitle {
-        margin-bottom: 25px;
+        margin:
+            6px 4px 15px;
 
-        font-size: 14px;
+        font-size: 12px;
     }
 
 
+    /* ======================================
+       3 POSICIONES EN HORIZONTAL
+    ====================================== */
+
     .positions {
-        grid-template-columns: 1fr;
 
-        gap: 15px;
+        width: 100%;
 
-        max-width: 500px;
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
 
-        margin-bottom: 35px;
+        gap: 5px;
+
+        margin-bottom: 25px;
     }
 
 
     .position {
-        min-height: 240px;
+
+        min-height: 165px;
+
+        padding:
+            7px 3px;
+
+        border-radius: 8px;
     }
 
+
+    .position-title {
+
+        font-size: 11px;
+
+        line-height: 1.2;
+
+        letter-spacing: 0;
+    }
+
+
+    .points {
+
+        margin-top: 2px;
+
+        font-size: 9px;
+    }
+
+
+    /* ======================================
+       HUECOS
+    ====================================== */
 
     .drop-zone {
-        height: 150px;
+
+        height: 110px;
+
+        margin-top: 6px;
+
+        border-radius: 6px;
     }
 
 
+    .drop-zone .player {
+
+        width: 70px;
+
+        max-width: 90%;
+
+        padding: 3px;
+    }
+
+
+    .drop-zone .player span {
+
+        margin-top: 2px;
+
+        font-size: 7px;
+    }
+
+
+    /* ======================================
+       NOMINADOS
+    ====================================== */
+
+    .players-section h2 {
+
+        margin-bottom: 10px;
+
+        font-size: 18px;
+    }
+
+
+    /*
+     * 2 COLUMNAS
+     */
+
     .players {
+
         grid-template-columns:
             repeat(2, 1fr);
 
-        gap: 10px;
+        gap: 7px;
+
+        /*
+         * Limita el ancho para que las
+         * tarjetas no sean demasiado grandes.
+         */
+
+        width: 85%;
+
+        margin: 0 auto;
     }
 
 
-    .voting-buttons {
-        gap: 12px;
+    /*
+     * TARJETAS MÁS PEQUEÑAS
+     */
 
-        padding:
-            0 5px;
+    .player {
+
+        width: 100%;
+
+        max-width: 125px;
+
+        margin: 0 auto;
+
+        padding: 4px;
+
+        border-width: 1.5px;
+
+        border-radius: 7px;
+    }
+
+
+    .player:hover {
+
+        transform: none;
+
+    }
+
+
+    .player img {
+
+        aspect-ratio: 3 / 4;
+
+        border-radius: 4px;
+    }
+
+
+    .player span {
+
+        margin-top: 3px;
+
+        font-size: 9px;
+
+        line-height: 1.1;
+    }
+
+
+    /* ======================================
+       CLON
+    ====================================== */
+
+    .drag-clone {
+
+        transform:
+            scale(0.95);
+
+    }
+
+
+    /* ======================================
+       BOTONES
+    ====================================== */
+
+    .voting-buttons {
+
+        gap: 8px;
+
+        margin-top: 15px;
     }
 
 
     .voting-buttons button {
+
         min-width: 0;
 
-        width: 50%;
+        width: 42%;
 
         padding:
-            14px 8px;
+            12px 5px;
 
-        font-size: 14px;
+        font-size: 12px;
+
+        letter-spacing: 1px;
     }
 
 }
 
 
 /* ==========================================
-   MÓVIL PEQUEÑO
+   MÓVIL MUY PEQUEÑO
 ========================================== */
 
-@media (max-width: 400px) {
+@media (max-width: 360px) {
 
-    .position-title {
-        font-size: 19px;
+    .voting-page {
+
+        padding:
+            12px 5px 25px;
     }
 
 
-    .points {
-        font-size: 13px;
+    .position {
+
+        min-height: 150px;
+
+    }
+
+
+    .drop-zone {
+
+        height: 100px;
+
+    }
+
+
+    .players {
+
+        width: 82%;
+
+        gap: 6px;
+    }
+
+
+    .player {
+
+        max-width: 110px;
+
+        padding: 3px;
     }
 
 
     .player span {
-        font-size: 11px;
+
+        font-size: 8px;
     }
 
 
     .drop-zone .player {
-        width: 105px;
+
+        width: 62px;
+    }
+
+
+    .voting-buttons button {
+
+        width: 40%;
+
+        padding:
+            11px 4px;
+
+        font-size: 11px;
     }
 
 }

@@ -2,6 +2,7 @@
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta
@@ -11,14 +12,27 @@
 
     <title>Votación - Gala Balón de Oro</title>
 
-    <link rel="stylesheet" href="votar.css">
+    <link
+        rel="stylesheet"
+        href="votar.css"
+    >
+
 </head>
+
 
 <body>
 
     <main class="voting-page">
 
-        <h1>VOTACIÓN</h1>
+
+        <!-- =====================================
+             TÍTULO
+        ====================================== -->
+
+        <h1>
+            VOTACIÓN
+        </h1>
+
 
         <p class="subtitle">
             Arrastra a cada nominado a una de las tres posiciones.
@@ -30,6 +44,9 @@
         ====================================== -->
 
         <section class="positions">
+
+
+            <!-- 1ª POSICIÓN -->
 
             <div class="position">
 
@@ -50,6 +67,8 @@
             </div>
 
 
+            <!-- 2ª POSICIÓN -->
+
             <div class="position">
 
                 <div class="position-title">
@@ -69,6 +88,8 @@
             </div>
 
 
+            <!-- 3ª POSICIÓN -->
+
             <div class="position">
 
                 <div class="position-title">
@@ -87,7 +108,9 @@
 
             </div>
 
+
         </section>
+
 
 
         <!-- =====================================
@@ -96,93 +119,142 @@
 
         <section class="players-section">
 
-            <h2>NOMINADOS</h2>
+
+            <h2>
+                NOMINADOS
+            </h2>
+
 
             <div
                 class="players"
                 id="players"
             >
 
+
+                <!-- JUGADOR 1 -->
+
                 <div
                     class="player"
                     data-player="1"
                 >
+
                     <img
                         src="images/jugador1.jpg"
                         alt="Nominado 1"
                         draggable="false"
                     >
-                    <span>Nominado 1</span>
+
+                    <span>
+                        Nominado 1
+                    </span>
+
                 </div>
 
+
+                <!-- JUGADOR 2 -->
 
                 <div
                     class="player"
                     data-player="2"
                 >
+
                     <img
                         src="images/jugador2.jpg"
                         alt="Nominado 2"
                         draggable="false"
                     >
-                    <span>Nominado 2</span>
+
+                    <span>
+                        Nominado 2
+                    </span>
+
                 </div>
 
+
+                <!-- JUGADOR 3 -->
 
                 <div
                     class="player"
                     data-player="3"
                 >
+
                     <img
                         src="images/jugador3.jpg"
                         alt="Nominado 3"
                         draggable="false"
                     >
-                    <span>Nominado 3</span>
+
+                    <span>
+                        Nominado 3
+                    </span>
+
                 </div>
 
+
+                <!-- JUGADOR 4 -->
 
                 <div
                     class="player"
                     data-player="4"
                 >
+
                     <img
                         src="images/jugador4.jpg"
                         alt="Nominado 4"
                         draggable="false"
                     >
-                    <span>Nominado 4</span>
+
+                    <span>
+                        Nominado 4
+                    </span>
+
                 </div>
 
+
+                <!-- JUGADOR 5 -->
 
                 <div
                     class="player"
                     data-player="5"
                 >
+
                     <img
                         src="images/jugador5.jpg"
                         alt="Nominado 5"
                         draggable="false"
                     >
-                    <span>Nominado 5</span>
+
+                    <span>
+                        Nominado 5
+                    </span>
+
                 </div>
 
+
+                <!-- JUGADOR 6 -->
 
                 <div
                     class="player"
                     data-player="6"
                 >
+
                     <img
                         src="images/jugador6.jpg"
                         alt="Nominado 6"
                         draggable="false"
                     >
-                    <span>Nominado 6</span>
+
+                    <span>
+                        Nominado 6
+                    </span>
+
                 </div>
+
 
             </div>
 
         </section>
+
 
 
         <!-- =====================================
@@ -194,11 +266,13 @@
         <p id="status"></p>
 
 
+
         <!-- =====================================
              BOTONES
         ====================================== -->
 
         <div class="voting-buttons">
+
 
             <button
                 type="button"
@@ -206,6 +280,7 @@
             >
                 VACIAR
             </button>
+
 
             <button
                 type="button"
@@ -215,7 +290,9 @@
                 VOTAR
             </button>
 
+
         </div>
+
 
     </main>
 
